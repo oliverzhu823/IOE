@@ -16,14 +16,18 @@
 
 <p align="center">
   <a href="https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/zh-CN.html">
-    <img src="assets/demo-meeting-zh.gif" alt="IOE Demo — 会议纪要与行动项工作台" width="49%" />
+    <img src="assets/demo-meeting-zh.gif" alt="IOE Demo — 会议纪要与行动项工作台" width="100%" />
   </a>
-  <a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/zh-CN.html">
-    <img src="assets/demo-calculator-zh.gif" alt="IOE Demo — AI 模型路由与月成本测算器" width="49%" />
-  </a>
+  <br />
+  <sub><b>示例 1 · 会议纪要与行动项工作台</b> — 一份结构化转写驱动多视图切换、点击证据回跳发言时间戳与 Markdown 导出（<a href="https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/zh-CN.html">在线体验 →</a>）</sub>
 </p>
+
 <p align="center">
-  <sub>点击上方任意动图，直接打开对应的在线交互式 HTML Demo（零外部依赖，本地调参不重复消耗 Token）。</sub>
+  <a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/zh-CN.html">
+    <img src="assets/demo-calculator-zh.gif" alt="IOE Demo — AI 模型路由与月成本测算器" width="100%" />
+  </a>
+  <br />
+  <sub><b>示例 2 · AI 模型路由与月成本测算器</b> — 纯前端确定性参数测算，实时调参不重复消耗大模型 Token（<a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/zh-CN.html">在线体验 →</a>）</sub>
 </p>
 
 ---

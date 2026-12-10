@@ -16,14 +16,18 @@ It isn't just model quality. It comes down to two disciplines working together:
 
 <p align="center">
   <a href="https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/">
-    <img src="assets/demo-meeting-en.gif" alt="IOE Demo — Meeting Action Hub (Multi-view UI & Timestamp Evidence)" width="49%" />
+    <img src="assets/demo-meeting-en.gif" alt="IOE Demo — Meeting Action Hub (Multi-view UI & Timestamp Evidence)" width="100%" />
   </a>
-  <a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/">
-    <img src="assets/demo-calculator-en.gif" alt="IOE Demo — LLM Routing & Monthly Cost Calculator" width="49%" />
-  </a>
+  <br />
+  <sub><b>Demo 1 · Meeting Action Hub</b> — Single structured transcript driving multi-view UI, timestamp evidence jump &amp; Markdown export (<a href="https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/">Try Live Demo →</a>)</sub>
 </p>
+
 <p align="center">
-  <sub>Click either preview to open the live interactive HTML demo (zero external dependencies, zero extra LLM calls).</sub>
+  <a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/">
+    <img src="assets/demo-calculator-en.gif" alt="IOE Demo — LLM Routing & Monthly Cost Calculator" width="100%" />
+  </a>
+  <br />
+  <sub><b>Demo 2 · LLM Routing &amp; Cost Calculator</b> — Deterministic client-side scenario modeling with zero extra LLM calls (<a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/">Try Live Demo →</a>)</sub>
 </p>
 
 ---
