@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOE Demo — 会议纪要与行动项工作台</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --ok-bg: #f0fdf4;
+      --ok-text: #15803d;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .demo-banner strong { color: #93c5fd; }
+    .banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .banner-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .banner-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+    header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); }
+    h1 { margin: 4px 0 8px; font-size: 26px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+    .pill { background: var(--surface); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; }
+
+    .layout { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; font-size: 12px; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .chip[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .item-title { font-weight: 600; font-size: 14px; margin: 0; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+    .tag { padding: 1px 7px; border-radius: 5px; font-weight: 600; font-size: 11px; background: var(--surface-muted); color: var(--text-secondary); }
+    .tag-null { background: var(--warn-bg); color: var(--warn-text); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .ref-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ref-btn:hover { background: #dbeafe; }
+
+    .transcript-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .transcript-header h2 { margin: 0; font-size: 16px; }
+    .seg-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; }
+    .seg { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; transition: background 0.2s, border-color 0.2s; }
+    .seg.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15); }
+    .seg-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+    .toast {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div>
+      <strong>IOE Generative UI 示例</strong> · 会议纪要与行动项工作台 · 一份结构化转写驱动多视图切换、证据回跳与 Markdown 导出
+    </div>
+    <div class="banner-actions">
+      <a class="banner-btn" href="index.html">English</a>
+      <button type="button" class="banner-btn" id="copyMdBtn">复制 Markdown 纪要</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">Generative UI · 固定业务 Schema + 确定性视图</div>
+      <h1>Q4 发版就绪评审会 — 纪要工作台</h1>
+      <div class="meta">
+        <span class="pill">日期：2026-12-10</span>
+        <span class="pill">转写版本 v1.2 · 6 条发言</span>
+        <span class="pill">防幻觉规则：未明确负责人保持 <code>null</code>，绝不脑补</span>
+      </div>
+      <div class="toast" id="copyToast" role="status">已将结构化 Markdown 会议纪要复制到剪贴板。</div>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-label="结构化会议视图">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" role="tab" data-view="actions" aria-selected="true">行动项 (3)</button>
+          <button type="button" class="tab" role="tab" data-view="decisions" aria-selected="false">已确认决策 (2)</button>
+          <button type="button" class="tab" role="tab" data-view="open" aria-selected="false">待确认与已撤回 (2)</button>
+        </div>
+
+        <div class="filter-row" id="ownerFilterRow">
+          <span>按负责人筛选：</span>
+          <button type="button" class="chip" data-owner="ALL" aria-pressed="true">全部</button>
+          <button type="button" class="chip" data-owner="Maya" aria-pressed="false">Maya</button>
+          <button type="button" class="chip" data-owner="李明" aria-pressed="false">李明</button>
+          <button type="button" class="chip" data-owner="UNASSIGNED" aria-pressed="false">未指派 (null)</button>
+        </div>
+
+        <div class="item-list" id="viewContent"></div>
+      </section>
+
+      <aside class="panel" aria-label="原始转写证据">
+        <div class="transcript-header">
+          <h2>原始转写稿（点左侧证据定位）</h2>
+          <span style="font-size:12px;color:var(--text-muted);">只读证据</span>
+        </div>
+        <div class="seg-list" id="transcriptList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script id="meeting-data" type="application/json">
+  {
+    "meeting": { "title": "Q4 发版就绪评审会", "date": "2026-12-10", "transcriptVersion": "1.2" },
+    "actions": [
+      { "id": "act-1", "text": "修复 iOS Safari 无痕模式 OAuth 回调失败并部署预发", "owner": "李明", "due": "2026-12-11", "status": "committed", "segmentId": "seg-2" },
+      { "id": "act-2", "text": "更新并发送 SOC 2 安全问卷，推进 Northstar 企业大单", "owner": "Maya", "due": "2026-12-12", "status": "committed", "segmentId": "seg-4" },
+      { "id": "act-3", "text": "排查并压缩移动端定价页首屏 3.4 MB 视频", "owner": null, "due": null, "status": "needs_owner", "segmentId": "seg-5" }
+    ],
+    "decisions": [
+      { "id": "dec-1", "text": "在两个 P0 注册/定价页阻塞未于预发环境验证前，暂停追加付费投放预算。", "segmentId": "seg-1" },
+      { "id": "dec-2", "text": "Q1 继续留在 Supabase Postgres，仅当月账单超过 $1,500 时再重估 Fly.io 自建。", "segmentId": "seg-3" }
+    ],
+    "openItems": [
+      { "id": "open-1", "kind": "retracted", "text": "用 Rust 重写计费 Webhook（李明在 06:10 提议，随后在 08:40 主动撤回——不列为有效待办）。", "segmentId": "seg-6" },
+      { "id": "open-2", "kind": "unassigned", "text": "移动端首屏视频压缩未确认负责人（原话为「这周谁有空就看看吧」）。", "segmentId": "seg-5" }
+    ],
+    "segments": [
+      { "id": "seg-1", "time": "01:15", "speaker": "Alex（产品）", "text": "在移动端定价页按钮和 Safari OAuth 修复都在预发验证通过前，我们先冻结新增广告预算。大家没意见就这么定了。" },
+      { "id": "seg-2", "time": "03:04", "speaker": "李明（后端）", "text": "Safari 无痕模式 OAuth 回调的修复我来接，明天（12 月 11 日）下午前推到预发环境。" },
+      { "id": "seg-3", "time": "04:42", "speaker": "Alex（产品）", "text": "数据库这块，现在月账单才 $380，没必要迁。Q1 继续用 Supabase，等超过 $1,500/月再说。" },
+      { "id": "seg-4", "time": "05:30", "speaker": "Maya（运营）", "text": "Northstar 那边一直在等 SOC 2 问卷，我周五（12 月 12 日）前整理好发给对方。" },
+      { "id": "seg-5", "time": "06:18", "speaker": "Alex（产品）", "text": "对了，移动端定价页背景视频有 3.4 MB，这周谁有空就看看怎么压一下吧。" },
+      { "id": "seg-6", "time": "08:40", "speaker": "李明（后端）", "text": "刚才我提议用 Rust 重写计费 Webhook，算了先撤回吧，现在 Node 的幂等事务修复已经够稳了。" }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById("meeting-data").textContent);
+      const state = { view: "actions", owner: "ALL", activeSeg: null };
+      const segMap = Object.fromEntries(data.segments.map((s) => [s.id, s]));
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => k === "className" ? (node.className = v) : node.setAttribute(k, v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function jumpToSegment(segId) {
+        state.activeSeg = segId;
+        renderTranscript();
+        const target = document.getElementById(segId);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function renderTranscript() {
+        const list = document.getElementById("transcriptList");
+        list.textContent = "";
+        data.segments.forEach((seg) => {
+          const box = el("div", { id: seg.id, className: "seg" + (state.activeSeg === seg.id ? " active" : "") });
+          const head = el("div", { className: "seg-head" });
+          head.append(el("span", null, seg.speaker), el("span", null, `[${seg.time}]`));
+          box.append(head, el("div", null, seg.text));
+          list.appendChild(box);
+        });
+      }
+
+      function renderView() {
+        const container = document.getElementById("viewContent");
+        document.getElementById("ownerFilterRow").style.display = state.view === "actions" ? "flex" : "none";
+        container.textContent = "";
+
+        if (state.view === "actions") {
+          const items = data.actions.filter((a) => {
+            if (state.owner === "ALL") return true;
+            if (state.owner === "UNASSIGNED") return a.owner === null;
+            return a.owner === state.owner;
+          });
+          items.forEach((a) => {
+            const card = el("div", { className: "item-card" });
+            const top = el("div", { className: "item-top" });
+            const btn = el("button", { type: "button", className: "ref-btn" }, `证据 [${segMap[a.segmentId].time}]`);
+            btn.addEventListener("click", () => jumpToSegment(a.segmentId));
+            top.append(el("p", { className: "item-title" }, a.text), btn);
+
+            const meta = el("div", { className: "item-meta" });
+            meta.append(
+              el("span", { className: "tag " + (a.owner ? "tag-ok" : "tag-null") }, a.owner ? `负责人：${a.owner}` : "负责人：null（未指派）"),
+              el("span", { className: "tag" }, a.due ? `截止：${a.due}` : "截止：未定")
+            );
+            card.append(top, meta);
+            container.appendChild(card);
+          });
+        } else if (state.view === "decisions") {
+          data.decisions.forEach((d) => {
+            const card = el("div", { className: "item-card" });
+            const top = el("div", { className: "item-top" });
+            const btn = el("button", { type: "button", className: "ref-btn" }, `证据 [${segMap[d.segmentId].time}]`);
+            btn.addEventListener("click", () => jumpToSegment(d.segmentId));
+            top.append(el("p", { className: "item-title" }, d.text), btn);
+            card.append(top, el("div", { className: "item-meta" }, `已确认决策 · 关联转写 v${data.meeting.transcriptVersion}`));
+            container.appendChild(card);
+          });
+        } else {
+          data.openItems.forEach((o) => {
+            const card = el("div", { className: "item-card" });
+            const top = el("div", { className: "item-top" });
+            const btn = el("button", { type: "button", className: "ref-btn" }, `证据 [${segMap[o.segmentId].time}]`);
+            btn.addEventListener("click", () => jumpToSegment(o.segmentId));
+            top.append(el("p", { className: "item-title" }, o.text), btn);
+            card.append(top, el("div", { className: "item-meta" }, o.kind === "retracted" ? "状态：会上已撤回（不计入有效待办）" : "状态：缺少明确负责人"));
+            container.appendChild(card);
+          });
+        }
+      }
+
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.view = tab.getAttribute("data-view");
+          document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          renderView();
+        });
+      });
+
+      document.querySelectorAll(".chip[data-owner]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.owner = chip.getAttribute("data-owner");
+          document.querySelectorAll(".chip[data-owner]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+          renderView();
+        });
+      });
+
+      document.getElementById("copyMdBtn").addEventListener("click", () => {
+        const lines = [
+          `# ${data.meeting.title}（${data.meeting.date}）`,
+          "",
+          "## 已确认决策",
+          ...data.decisions.map((d) => `- ${d.text}（[${segMap[d.segmentId].time}]）`),
+          "",
+          "## 行动项",
+          ...data.actions.map((a) => `- [ ] ${a.text} —— 负责人：${a.owner || "未指派"}，截止：${a.due || "待定"}（[${segMap[a.segmentId].time}]）`)
+        ].join("\n");
+        if (navigator.clipboard) navigator.clipboard.writeText(lines).catch(() => {});
+        const toast = document.getElementById("copyToast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+
+      renderTranscript();
+      renderView();
+    })();
+  </script>
+</body>
+</html>

@@ -18,10 +18,12 @@ It isn't just model quality. It comes down to two disciplines working together:
 
 ## See the Difference
 
-| Demo | What It Shows | Link |
+| Demo | Practical Scenario | Live / View |
 | --- | --- | --- |
-| **Information Design (Before vs. After)** | Same architecture decision & bug-fix handoff prompts—default wall-of-text vs. IOE's verdict-first tables and honest `ready_for_verification` evidence. | [View Comparison →](demos/information-design-compare.md) |
-| **Generative UI (Interactive HTML Report)** | A zero-dependency single-file HTML decision report rendered from embedded Domain JSON—with severity/owner filters, a deterministic ROI slider calculator, local checklist, print/PDF styles, and JSON inspector. | [Open Live Demo →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/) · [Source](demos/generative-ui-report/index.html) |
+| **Information Design (Before vs. After)** | 4 everyday scenarios: Architecture Migration, Bug-Fix Handoff, Weekly Executive Brief, and PR Code Review. | [English →](demos/information-design-compare.md) · [简体中文 →](demos/information-design-compare.zh-CN.md) |
+| **Generative UI · Website Audit Report** | 3-layer client decision report rendered from embedded Domain JSON with P0/P1/P2 filters, ROI slider, checklist & print/PDF styles. | [Live (EN) →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/) · [中文版 →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/zh-CN.html) |
+| **Generative UI · Meeting Action Hub** | Single structured transcript driving Decisions / Actions / Retracted views, clickable timestamp evidence back-links, `null` owner honesty & Markdown export. | [Live (EN) →](https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/) · [中文版 →](https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/zh-CN.html) |
+| **Generative UI · LLM Cost Calculator** | Deterministic client-side trade-off explorer comparing All-Fast, Hybrid Router, and All-Frontier monthly spend with zero extra LLM calls. | [Live (EN) →](https://oliverzhu823.github.io/IOE/demos/decision-calculator/) · [中文版 →](https://oliverzhu823.github.io/IOE/demos/decision-calculator/zh-CN.html) |
 
 ---
 
@@ -101,8 +103,11 @@ IOE/
 │   └── references/
 ├── i18n/zh-CN/skills/intelligent-output/  # Complete Chinese mirror
 └── demos/
-    ├── information-design-compare.md      # Before vs. After text comparison
-    └── generative-ui-report/index.html    # Single-file interactive HTML demo
+    ├── information-design-compare.md          # 4-scenario Before vs. After (EN)
+    ├── information-design-compare.zh-CN.md    # 4-scenario Before vs. After (ZH)
+    ├── generative-ui-report/                  # Interactive Website Audit (EN + ZH)
+    ├── meeting-action-hub/                    # Interactive Meeting Hub (EN + ZH)
+    └── decision-calculator/                   # Interactive LLM Cost Calculator (EN + ZH)
 ```
 
 ## License

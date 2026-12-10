@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOE Demo — LLM Routing & Monthly Cost Calculator</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .demo-banner strong { color: #93c5fd; }
+    .banner-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .banner-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 60px; }
+    header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    h1 { margin: 4px 0 8px; font-size: 26px; }
+    .sub { margin: 0; font-size: 14px; color: var(--text-secondary); }
+
+    .grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    h2 { margin: 0 0 14px; font-size: 17px; }
+
+    .slider-group { margin-bottom: 15px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .slider-top strong { font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .verdict {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .verdict strong { color: #1d4ed8; }
+
+    .tier-list { display: flex; flex-direction: column; gap: 12px; }
+    .tier {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .tier-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .tier-name { font-weight: 700; font-size: 15px; }
+    .tier-cost { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 10px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .tier-note { font-size: 12px; color: var(--text-secondary); }
+
+    .assumptions {
+      margin-top: 16px;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div>
+      <strong>IOE Generative UI Demo</strong> · Deterministic Scenario Calculator · Adjust workload assumptions locally with zero extra LLM calls
+    </div>
+    <a class="banner-btn" href="zh-CN.html">中文版</a>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">Generative UI · Interactive Parameter Modeling</div>
+      <h1>LLM Tier &amp; Hybrid Routing Cost Estimator</h1>
+      <p class="sub">Compare All-Fast, Hybrid Router, and All-Frontier monthly API spend using deterministic formulas and explicit unit-price assumptions.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-label="Workload sliders">
+        <h2>Workload Assumptions</h2>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label for="reqInput">Monthly Requests</label>
+            <strong id="reqVal">500,000</strong>
+          </div>
+          <input type="range" id="reqInput" min="50000" max="5000000" step="50000" value="500000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label for="inTokInput">Avg Input Tokens / Request</label>
+            <strong id="inTokVal">1,800</strong>
+          </div>
+          <input type="range" id="inTokInput" min="200" max="12000" step="200" value="1800" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label for="outTokInput">Avg Output Tokens / Request</label>
+            <strong id="outTokVal">450</strong>
+          </div>
+          <input type="range" id="outTokInput" min="100" max="4000" step="50" value="450" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label for="cacheInput">Prompt Cache Hit Rate (Input)</label>
+            <strong id="cacheVal">40%</strong>
+          </div>
+          <input type="range" id="cacheInput" min="0" max="90" step="5" value="40" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label for="routerInput">Hybrid Router: Share Handled by Fast Tier</label>
+            <strong id="routerVal">80%</strong>
+          </div>
+          <input type="range" id="routerInput" min="20" max="95" step="5" value="80" />
+        </div>
+
+        <div class="assumptions">
+          <strong>Illustrative Unit Pricing (Estimate, per 1M tokens):</strong><br />
+          • Fast Tier: $0.30 input / $1.20 output (cached input 75% off)<br />
+          • Frontier Tier: $3.00 input / $15.00 output (cached input 75% off)<br />
+          <em>Excludes retries, multi-step tool loops, and eval runs. Replace rates with your active vendor pricing before budgeting.</em>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Cost comparison results" aria-live="polite">
+        <h2>Estimated Monthly Cost Comparison</h2>
+
+        <div class="verdict" id="verdictBox"></div>
+
+        <div class="tier-list">
+          <div class="tier">
+            <div class="tier-head">
+              <span class="tier-name">1. All-Fast Tier</span>
+              <span class="tier-cost" id="fastCost">$0</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="fastBar" style="background:var(--green);width:10%;"></div></div>
+            <div class="tier-note">Best for extraction, routing, classification, and high-volume chat. Risk: lower reasoning depth on edge cases.</div>
+          </div>
+
+          <div class="tier">
+            <div class="tier-head">
+              <span class="tier-name">2. Hybrid Router (<span id="hybridSplitLabel">80% Fast / 20% Frontier</span>)</span>
+              <span class="tier-cost" id="hybridCost">$0</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="hybridBar" style="background:var(--accent);width:35%;"></div></div>
+            <div class="tier-note" id="hybridSavingsNote">Balances cost and quality; requires a reliable classifier/fallback rule.</div>
+          </div>
+
+          <div class="tier">
+            <div class="tier-head">
+              <span class="tier-name">3. All-Frontier Tier</span>
+              <span class="tier-cost" id="frontierCost">$0</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="frontierBar" style="background:var(--purple);width:100%;"></div></div>
+            <div class="tier-note">Simplest architecture (zero routing logic). Best when traffic is low or every request is high-stakes.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const RATES = {
+        fast: { inPerM: 0.30, outPerM: 1.20, cacheDiscount: 0.75 },
+        frontier: { inPerM: 3.00, outPerM: 15.00, cacheDiscount: 0.75 }
+      };
+
+      const inputs = {
+        req: document.getElementById("reqInput"),
+        inTok: document.getElementById("inTokInput"),
+        outTok: document.getElementById("outTokInput"),
+        cache: document.getElementById("cacheInput"),
+        router: document.getElementById("routerInput")
+      };
+
+      function calcTierCost(req, inTok, outTok, cacheRate, rate) {
+        const totalInM = (req * inTok) / 1e6;
+        const totalOutM = (req * outTok) / 1e6;
+        const effectiveInCost = totalInM * rate.inPerM * (1 - cacheRate * rate.cacheDiscount);
+        const outCost = totalOutM * rate.outPerM;
+        return effectiveInCost + outCost;
+      }
+
+      function fmt(usd) {
+        return "$" + Math.round(usd).toLocaleString("en-US") + " / mo";
+      }
+
+      function update() {
+        const req = Number(inputs.req.value);
+        const inTok = Number(inputs.inTok.value);
+        const outTok = Number(inputs.outTok.value);
+        const cacheRate = Number(inputs.cache.value) / 100;
+        const fastShare = Number(inputs.router.value) / 100;
+
+        document.getElementById("reqVal").textContent = req.toLocaleString("en-US");
+        document.getElementById("inTokVal").textContent = inTok.toLocaleString("en-US");
+        document.getElementById("outTokVal").textContent = outTok.toLocaleString("en-US");
+        document.getElementById("cacheVal").textContent = `${Math.round(cacheRate * 100)}%`;
+        document.getElementById("routerVal").textContent = `${Math.round(fastShare * 100)}%`;
+
+        const fastUsd = calcTierCost(req, inTok, outTok, cacheRate, RATES.fast);
+        const frontierUsd = calcTierCost(req, inTok, outTok, cacheRate, RATES.frontier);
+        const hybridUsd = fastUsd * fastShare + frontierUsd * (1 - fastShare);
+        const savedUsd = frontierUsd - hybridUsd;
+        const savedPct = frontierUsd > 0 ? Math.round((savedUsd / frontierUsd) * 100) : 0;
+
+        document.getElementById("fastCost").textContent = fmt(fastUsd);
+        document.getElementById("hybridCost").textContent = fmt(hybridUsd);
+        document.getElementById("frontierCost").textContent = fmt(frontierUsd);
+        document.getElementById("hybridSplitLabel").textContent =
+          `${Math.round(fastShare * 100)}% Fast / ${Math.round((1 - fastShare) * 100)}% Frontier`;
+
+        const maxCost = Math.max(frontierUsd, 1);
+        document.getElementById("fastBar").style.width = `${Math.max(4, (fastUsd / maxCost) * 100)}%`;
+        document.getElementById("hybridBar").style.width = `${Math.max(4, (hybridUsd / maxCost) * 100)}%`;
+        document.getElementById("frontierBar").style.width = "100%";
+
+        document.getElementById("hybridSavingsNote").textContent =
+          `Saves ~$${Math.round(savedUsd).toLocaleString("en-US")}/mo (-${savedPct}%) vs. All-Frontier; requires a reliable routing rule.`;
+
+        const verdictBox = document.getElementById("verdictBox");
+        verdictBox.textContent = "";
+        const strong = document.createElement("strong");
+        if (frontierUsd < 500) {
+          strong.textContent = "Recommendation: Start with All-Frontier. ";
+          verdictBox.append(strong, `At ${fmt(frontierUsd)}, routing complexity isn't worth maintaining yet.`);
+        } else {
+          strong.textContent = "Recommendation: Use Hybrid Routing. ";
+          verdictBox.append(strong, `Routing ${Math.round(fastShare * 100)}% of traffic to the Fast tier cuts estimated spend from ${fmt(frontierUsd)} to ${fmt(hybridUsd)} (-${savedPct}%).`);
+        }
+      }
+
+      Object.values(inputs).forEach((el) => el.addEventListener("input", update));
+      update();
+    })();
+  </script>
+</body>
+</html>

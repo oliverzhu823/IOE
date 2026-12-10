@@ -16,12 +16,14 @@
 
 ---
 
-## 效果对比
+## 效果对比（中英双语 Demo）
 
-| Demo | 展示内容 | 查看 |
+| Demo | 实用场景 | 在线体验 / 查看 |
 | --- | --- | --- |
-| **Information Design（前后对比）** | 同一条架构选型与 Bug 修复汇报 Prompt：默认大段纯文本 vs 开启 IOE 后的结论先行对比表与诚实 `ready_for_verification` 验收汇报。 | [查看对比案例 →](demos/information-design-compare.md) |
-| **Generative UI（交互式单页报告）** | 零外部依赖的单文件 HTML 决策报告：由内嵌 Domain JSON 渲染，支持严重度/负责人筛选、确定性 ROI 滑块测算、本地勾选清单、打印/PDF 样式以及 JSON 透视。 | [打开在线 Demo →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/) · [源码](demos/generative-ui-report/index.html) |
+| **Information Design（前后对比）** | 4 个高频日常场景：技术选型、Bug 诚实验收、老板经营周报、PR 代码审查。 | [简体中文 →](demos/information-design-compare.zh-CN.md) · [English →](demos/information-design-compare.md) |
+| **Generative UI · 网站诊断决策报告** | 由内嵌 Domain JSON 渲染的三层决策报告，支持严重度/角色筛选、确定性 ROI 滑块、本地清单与 PDF 打印。 | [在线中文版 →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/zh-CN.html) · [English →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/) |
+| **Generative UI · 会议纪要工作台** | 一份结构化转写驱动行动项/决策/已撤回多视图切换、点击证据定位发言时间戳、空负责人保持 `null` 与一键复制 Markdown。 | [在线中文版 →](https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/zh-CN.html) · [English →](https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/) |
+| **Generative UI · 模型路由成本测算器** | 纯前端确定性参数测算器，实时对比全量轻量、混合路由与全量旗舰月度 API 支出，调参无需再调模型。 | [在线中文版 →](https://oliverzhu823.github.io/IOE/demos/decision-calculator/zh-CN.html) · [English →](https://oliverzhu823.github.io/IOE/demos/decision-calculator/) |
 
 ---
 
@@ -101,8 +103,11 @@ IOE/
 │   └── references/
 ├── i18n/zh-CN/skills/intelligent-output/  # 完整中文镜像版
 └── demos/
-    ├── information-design-compare.md      # Information Design 前后对比案例
-    └── generative-ui-report/index.html    # Generative UI 交互式单页报告 Demo
+    ├── information-design-compare.md          # 4 场景前后对比（英文）
+    ├── information-design-compare.zh-CN.md    # 4 场景前后对比（中文）
+    ├── generative-ui-report/                  # 网站诊断交互报告（中 + 英）
+    ├── meeting-action-hub/                    # 会议纪要与行动项工作台（中 + 英）
+    └── decision-calculator/                   # AI 模型路由成本测算器（中 + 英）
 ```
 
 ## 开源协议
