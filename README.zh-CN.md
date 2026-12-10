@@ -21,9 +21,7 @@
 | Demo | 展示内容 | 查看 |
 | --- | --- | --- |
 | **Information Design（前后对比）** | 同一条架构选型与 Bug 修复汇报 Prompt：默认大段纯文本 vs 开启 IOE 后的结论先行对比表与诚实 `ready_for_verification` 验收汇报。 | [查看对比案例 →](demos/information-design-compare.md) |
-| **Generative UI（交互式单页报告）** | 零外部依赖的单文件 HTML 决策报告：由内嵌 Domain JSON 渲染，支持严重度/负责人筛选、确定性 ROI 滑块测算、本地勾选清单、打印/PDF 样式以及 JSON 透视。 | [打开交互报告 HTML →](demos/generative-ui-report/index.html) |
-
-> 提示：在 GitHub 仓库开启 GitHub Pages（`main` 分支根目录）后，即可将 `demos/generative-ui-report/` 作为在线可交互 Demo 链接直接打开。
+| **Generative UI（交互式单页报告）** | 零外部依赖的单文件 HTML 决策报告：由内嵌 Domain JSON 渲染，支持严重度/负责人筛选、确定性 ROI 滑块测算、本地勾选清单、打印/PDF 样式以及 JSON 透视。 | [打开在线 Demo →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/) · [源码](demos/generative-ui-report/index.html) |
 
 ---
 

@@ -21,9 +21,7 @@ It isn't just model quality. It comes down to two disciplines working together:
 | Demo | What It Shows | Link |
 | --- | --- | --- |
 | **Information Design (Before vs. After)** | Same architecture decision & bug-fix handoff prompts—default wall-of-text vs. IOE's verdict-first tables and honest `ready_for_verification` evidence. | [View Comparison →](demos/information-design-compare.md) |
-| **Generative UI (Interactive HTML Report)** | A zero-dependency single-file HTML decision report rendered from embedded Domain JSON—with severity/owner filters, a deterministic ROI slider calculator, local checklist, print/PDF styles, and JSON inspector. | [Open Demo HTML →](demos/generative-ui-report/index.html) |
-
-> Tip: Enable GitHub Pages on this repo (branch `main`, root `/`) to share `demos/generative-ui-report/` as a live interactive demo URL.
+| **Generative UI (Interactive HTML Report)** | A zero-dependency single-file HTML decision report rendered from embedded Domain JSON—with severity/owner filters, a deterministic ROI slider calculator, local checklist, print/PDF styles, and JSON inspector. | [Open Live Demo →](https://oliverzhu823.github.io/IOE/demos/generative-ui-report/) · [Source](demos/generative-ui-report/index.html) |
 
 ---
 
