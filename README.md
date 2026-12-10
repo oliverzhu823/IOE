@@ -14,6 +14,18 @@ It isn't just model quality. It comes down to two disciplines working together:
 
 **IOE** packages both disciplines into a lightweight, progressive-disclosure [Agent Skill](https://agentskills.io) (`51` lines in the core `SKILL.md`, plus `5` on-demand engineering references loaded only when needed).
 
+<p align="center">
+  <a href="https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/">
+    <img src="assets/demo-meeting-en.gif" alt="IOE Demo — Meeting Action Hub (Multi-view UI & Timestamp Evidence)" width="49%" />
+  </a>
+  <a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/">
+    <img src="assets/demo-calculator-en.gif" alt="IOE Demo — LLM Routing & Monthly Cost Calculator" width="49%" />
+  </a>
+</p>
+<p align="center">
+  <sub>Click either preview to open the live interactive HTML demo (zero external dependencies, zero extra LLM calls).</sub>
+</p>
+
 ---
 
 ## See the Difference
@@ -96,6 +108,7 @@ After installing, try any of these prompts with `/intelligent-output` (or let yo
 IOE/
 ├── README.md                              # English documentation
 ├── README.zh-CN.md                        # Chinese documentation
+├── assets/                                # Animated GIF previews for READMEs
 ├── LICENSE                                # MIT License
 ├── .claude-plugin/marketplace.json        # Claude Code plugin manifest
 ├── skills/intelligent-output/             # Default skill (English)

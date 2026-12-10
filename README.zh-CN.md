@@ -14,6 +14,18 @@
 
 **IOE** 将这两项能力封装成了一套遵循 [Agent Skills](https://agentskills.io) 规范的轻量技能包：核心 `SKILL.md` 仅 51 行，其余 5 份工程参考按任务按需加载，不浪费上下文预算。
 
+<p align="center">
+  <a href="https://oliverzhu823.github.io/IOE/demos/meeting-action-hub/zh-CN.html">
+    <img src="assets/demo-meeting-zh.gif" alt="IOE Demo — 会议纪要与行动项工作台" width="49%" />
+  </a>
+  <a href="https://oliverzhu823.github.io/IOE/demos/decision-calculator/zh-CN.html">
+    <img src="assets/demo-calculator-zh.gif" alt="IOE Demo — AI 模型路由与月成本测算器" width="49%" />
+  </a>
+</p>
+<p align="center">
+  <sub>点击上方任意动图，直接打开对应的在线交互式 HTML Demo（零外部依赖，本地调参不重复消耗 Token）。</sub>
+</p>
+
 ---
 
 ## 效果对比（中英双语 Demo）
@@ -96,6 +108,7 @@ flowchart LR
 IOE/
 ├── README.md                              # 英文主文档
 ├── README.zh-CN.md                        # 中文文档
+├── assets/                                # README 首屏动态 GIF 预览图
 ├── LICENSE                                # MIT 协议
 ├── .claude-plugin/marketplace.json        # Claude Code 插件清单
 ├── skills/intelligent-output/             # 默认安装技能（英文主版）
