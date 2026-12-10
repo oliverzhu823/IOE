@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOE Demo — Interactive Website Audit Report (AcmeFlow.io)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --p0-bg: #fef2f2;
+      --p0-text: #b91c1c;
+      --p0-border: #fecaca;
+      --p1-bg: #fffbeb;
+      --p1-text: #b45309;
+      --p1-border: #fde68a;
+      --p2-bg: #f0fdf4;
+      --p2-text: #15803d;
+      --p2-border: #bbf7d0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-banner strong { color: #93c5fd; }
+    .demo-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .banner-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .banner-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .meta-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Cards & Sections */
+    section { margin-bottom: 28px; }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .layer-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Verdict */
+    .verdict-card {
+      border-left: 4px solid var(--accent);
+      margin-bottom: 16px;
+    }
+    .verdict-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .verdict-text {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+    .kpi-value { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .badge-inline {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .badge-observed { background: #e0f2fe; color: #0369a1; }
+    .badge-estimate { background: #f3e8ff; color: #7e22ce; }
+    .badge-unknown { background: #f1f5f9; color: #475569; }
+
+    /* Limitations box */
+    .limitations {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #78350f;
+    }
+    .limitations strong { display: block; margin-bottom: 4px; }
+    .limitations ul { margin: 4px 0 0; padding-left: 18px; }
+
+    /* Scenario Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } }
+    .slider-group { margin-bottom: 14px; }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .slider-top span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .calc-output {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .calc-row:last-of-type { border-bottom: none; }
+    .calc-highlight { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .formula-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-right: 12px;
+    }
+    .filter-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; }
+    .chip[aria-pressed="true"] {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Issues List */
+    .issues-list { display: flex; flex-direction: column; gap: 12px; }
+    .issue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .issue-card.checked-local { opacity: 0.72; background: #f8fafc; }
+    .issue-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .issue-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .issue-check {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .issue-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag-P0 { background: var(--p0-bg); color: var(--p0-text); border-color: var(--p0-border); }
+    .tag-P1 { background: var(--p1-bg); color: var(--p1-text); border-color: var(--p1-border); }
+    .tag-P2 { background: var(--p2-bg); color: var(--p2-text); border-color: var(--p2-border); }
+    .tag-meta { background: var(--surface-muted); color: var(--text-secondary); border-color: var(--border); }
+
+    .issue-impact {
+      margin: 6px 0 10px 27px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    details.issue-details {
+      margin-left: 27px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-size: 13px;
+    }
+    details.issue-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .detail-block {
+      background: var(--surface-muted);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .detail-block h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .detail-block ul { margin: 0; padding-left: 16px; }
+
+    .local-progress {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* JSON Modal / Drawer */
+    .json-drawer {
+      display: none;
+      margin-top: 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .json-drawer.open { display: block; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      body { background: #fff; }
+      .demo-banner, .filter-bar, .banner-btn, .json-drawer { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .card, .issue-card, .kpi { box-shadow: none; break-inside: avoid; }
+      details.issue-details { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <div>
+      <strong>IOE Generative UI Demo</strong> · Sample SaaS Website Audit (Illustrative Data) · Single-file HTML rendered from embedded Domain JSON
+    </div>
+    <div class="demo-banner-actions">
+      <button type="button" class="banner-btn" id="toggleJsonBtn" aria-expanded="false">Inspect Domain JSON</button>
+      <button type="button" class="banner-btn" id="printBtn">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">Decision Report · Illustrative Demo</div>
+        <h1>AcmeFlow.io Conversion &amp; Technical Audit</h1>
+        <div class="meta-row">
+          <span class="meta-pill">Domain: acmeflow.io</span>
+          <span class="meta-pill">Audited: 2026-12-10</span>
+          <span class="meta-pill">Scope: Homepage, Pricing, Signup, 42 URLs</span>
+          <span class="meta-pill">Schema v1.0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- L1: Executive Overview (Static-readable even without JS) -->
+    <section aria-labelledby="l1-heading">
+      <div class="section-header">
+        <h2 id="l1-heading">Executive Overview</h2>
+        <span class="layer-tag">L1 · Decision Summary</span>
+      </div>
+
+      <div class="card verdict-card">
+        <div class="verdict-label">One-Line Verdict</div>
+        <p class="verdict-text">
+          Paid traffic is leaking at the mobile pricing and signup steps: fixing 2 confirmed P0 blockers (missing mobile CTA above the fold + broken Safari OAuth redirect) takes under 2 engineering days and should precede any new ad spend.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Confirmed Issues <span class="badge-inline badge-observed">Observed</span></div>
+          <div class="kpi-value" id="kpiTotal">5</div>
+          <div class="kpi-sub" id="kpiBreakdown">2 P0 Blockers · 2 P1 Major · 1 P2 Optimization</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Mobile Pricing LCP <span class="badge-inline badge-observed">Observed</span></div>
+          <div class="kpi-value">4.8s</div>
+          <div class="kpi-sub">Lighthouse mobile median (threshold &le; 2.5s)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Monthly Pricing Visitors <span class="badge-inline badge-observed">Observed</span></div>
+          <div class="kpi-value">18,000</div>
+          <div class="kpi-sub">Client-reported 30-day average (Nov 2026)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Checkout Funnel Drop-Off <span class="badge-inline badge-unknown">Unknown</span></div>
+          <div class="kpi-value">Not connected</div>
+          <div class="kpi-sub">GA4 &amp; Stripe funnel access pending</div>
+        </div>
+      </div>
+
+      <div class="limitations">
+        <strong>Audit Boundaries &amp; Limitations</strong>
+        <ul>
+          <li>Illustrative demo dataset created to showcase IOE's Domain Data &rarr; Interactive HTML pattern.</li>
+          <li>No GA4 or backend order access: revenue impact below is a transparent scenario estimate, not a measured forecast.</li>
+          <li>Crawl covered 42 public marketing URLs; authenticated app routes were out of scope.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interactive Scenario Calculator (Deterministic formula, no LLM call) -->
+    <section aria-labelledby="calc-heading">
+      <div class="section-header">
+        <h2 id="calc-heading">Scenario Modeling (P0 Fixes Impact)</h2>
+        <span class="layer-tag">Client-Side Deterministic Calculator</span>
+      </div>
+
+      <div class="card calc-grid">
+        <div>
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="visitorsInput">Monthly Pricing Visitors <span class="badge-inline badge-observed">Baseline</span></label>
+              <span id="visitorsVal">18,000</span>
+            </div>
+            <input type="range" id="visitorsInput" min="5000" max="50000" step="1000" value="18000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="deltaInput">Conversion Lift (percentage points) <span class="badge-inline badge-estimate">Assumption</span></label>
+              <span id="deltaVal">+0.6 pp</span>
+            </div>
+            <input type="range" id="deltaInput" min="0.1" max="2.5" step="0.1" value="0.6" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="aovInput">Average First-Month Order Value (USD) <span class="badge-inline badge-estimate">Assumption</span></label>
+              <span id="aovVal">$79</span>
+            </div>
+            <input type="range" id="aovInput" min="29" max="299" step="10" value="79" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="costInput">One-Time Engineering Fix Cost (USD) <span class="badge-inline badge-estimate">Assumption</span></label>
+              <span id="costVal">$2,400</span>
+            </div>
+            <input type="range" id="costInput" min="500" max="10000" step="100" value="2400" />
+          </div>
+        </div>
+
+        <div class="calc-output" aria-live="polite">
+          <div class="calc-row">
+            <span>Incremental Monthly Customers</span>
+            <strong id="outCustomers">+108 / mo</strong>
+          </div>
+          <div class="calc-row">
+            <span>Incremental Monthly Revenue</span>
+            <span class="calc-highlight" id="outRevenue">$8,532 / mo</span>
+          </div>
+          <div class="calc-row">
+            <span>First-Month Net Gain (Rev &minus; Cost)</span>
+            <strong id="outNet">$6,132</strong>
+          </div>
+          <div class="calc-row">
+            <span>Estimated Payback Period</span>
+            <strong id="outPayback">8 days</strong>
+          </div>
+          <div class="formula-note">
+            <strong>Formula:</strong> <code>visitors &times; (lift_pp / 100) &times; AOV</code>. Excludes churn, expansion, and ad spend changes. All sliders adjust assumptions locally without calling a model.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L2 & L3: Filterable Issues & Evidence Handoff -->
+    <section aria-labelledby="l2-heading">
+      <div class="section-header">
+        <h2 id="l2-heading">Findings, Evidence &amp; Remediation Checklist</h2>
+        <span class="layer-tag">L2 + L3 · Actionable Handoff</span>
+      </div>
+
+      <div class="filter-bar" role="region" aria-label="Filter findings">
+        <div class="filter-group" id="severityFilters">
+          <span class="filter-label">Severity:</span>
+          <button type="button" class="chip" data-filter="severity" data-value="ALL" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="severity" data-value="P0" aria-pressed="false">P0 Blocker</button>
+          <button type="button" class="chip" data-filter="severity" data-value="P1" aria-pressed="false">P1 Major</button>
+          <button type="button" class="chip" data-filter="severity" data-value="P2" aria-pressed="false">P2 Optimization</button>
+        </div>
+        <div class="filter-group" id="ownerFilters">
+          <span class="filter-label">Owner:</span>
+          <button type="button" class="chip" data-filter="owner" data-value="ALL" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="owner" data-value="frontend" aria-pressed="false">Frontend</button>
+          <button type="button" class="chip" data-filter="owner" data-value="backend" aria-pressed="false">Backend</button>
+          <button type="button" class="chip" data-filter="owner" data-value="content" aria-pressed="false">Content</button>
+        </div>
+      </div>
+
+      <div class="local-progress">
+        <span id="visibleCount">Showing 5 of 5 issues</span>
+        <span id="checkedCount">Local checklist: 0 / 5 checked (browser-only, not synced to issue tracker)</span>
+      </div>
+
+      <div class="issues-list" id="issuesList">
+        <noscript>
+          <div class="card">
+            JavaScript is disabled. Key P0 issues: (1) No primary CTA above the fold on mobile pricing page (Frontend); (2) Google OAuth redirect fails in iOS Safari private mode (Backend). Inspect the embedded JSON in page source for full evidence.
+          </div>
+        </noscript>
+      </div>
+
+      <pre class="json-drawer" id="jsonDrawer" aria-label="Embedded Domain JSON"></pre>
+    </section>
+
+    <footer>
+      <span>Generated with IOE (Intelligent Output Engineering) · Domain Data &rarr; Interactive HTML</span>
+      <span>Zero external scripts · Keyboard &amp; Print ready</span>
+    </footer>
+  </div>
+
+  <!-- Authoritative Domain Data (Single Source of Truth) -->
+  <script id="domain-data" type="application/json">
+  {
+    "schemaVersion": "1.0",
+    "auditMeta": {
+      "clientName": "AcmeFlow (Demo)",
+      "domain": "acmeflow.io",
+      "auditedAt": "2026-12-10",
+      "scope": ["Homepage", "Pricing", "Signup", "42 public marketing URLs"],
+      "limitations": [
+        "Illustrative demo dataset for IOE.",
+        "No GA4 or Stripe funnel access; revenue modeling is assumption-based.",
+        "Authenticated app routes excluded."
+      ]
+    },
+    "executiveSummary": {
+      "verdict": "Paid traffic is leaking at the mobile pricing and signup steps: fixing 2 confirmed P0 blockers takes under 2 engineering days and should precede new ad spend.",
+      "priorityActions": ["issue-01", "issue-02", "issue-03"]
+    },
+    "roiAssumptions": {
+      "monthlyVisitors": 18000,
+      "conversionLiftPP": 0.6,
+      "aovUsd": 79,
+      "fixCostUsd": 2400
+    },
+    "issues": [
+      {
+        "id": "issue-01",
+        "domain": "conversion-ux",
+        "severity": "P0",
+        "quadrant": "quick-win",
+        "ownerRole": "frontend",
+        "title": "No primary CTA above the fold on the mobile pricing page",
+        "businessImpact": "Mobile visitors (est. 55%+ of paid clicks) must scroll 2.5 screens past annual/monthly toggle and feature matrix before seeing any 'Start Free Trial' button.",
+        "evidence": {
+          "status": "verified",
+          "refs": ["https://acmeflow.io/pricing (390x844 viewport)"],
+          "observedFacts": [
+            "First CTA button renders at y = 1,420px on 390x844 mobile viewport.",
+            "Sticky header hides the 'Sign Up' button inside a collapsed hamburger menu."
+          ]
+        },
+        "recommendation": "Place the recommended tier card first on mobile with a full-width primary CTA visible above 700px, and keep a compact 'Start Trial' button visible in the mobile header.",
+        "acceptanceCriteria": "Primary CTA is visible without scrolling on 375x667 and 390x844 viewports; keyboard tab reaches CTA within 4 presses."
+      },
+      {
+        "id": "issue-02",
+        "domain": "business-security",
+        "severity": "P0",
+        "quadrant": "quick-win",
+        "ownerRole": "backend",
+        "title": "Google OAuth signup callback fails with 400 in iOS Safari private browsing",
+        "businessImpact": "Directly blocks new account creation for privacy-conscious mobile users; unverified exact volume because GA4 error events are not connected.",
+        "evidence": {
+          "status": "verified",
+          "refs": ["https://acmeflow.io/auth/callback (iOS 18 Safari Private)"],
+          "observedFacts": [
+            "OAuth state cookie is set with SameSite=None without Partitioned attribute and dropped on cross-site redirect.",
+            "Callback returns HTTP 400 'invalid_oauth_state' with no fallback to email signup."
+          ]
+        },
+        "recommendation": "Move OAuth state verification to a short-lived SameSite=Lax top-level navigation cookie and show an inline fallback prompt to continue with email magic link on state mismatch.",
+        "acceptanceCriteria": "End-to-end Google OAuth signup succeeds in iOS Safari Private, Chrome Incognito, and Firefox Strict mode."
+      },
+      {
+        "id": "issue-03",
+        "domain": "performance",
+        "severity": "P1",
+        "quadrant": "quick-win",
+        "ownerRole": "frontend",
+        "title": "Uncompressed 3.4 MB hero video pushes mobile pricing LCP to 4.8s",
+        "businessImpact": "Slow initial paint increases bounce rate before pricing tiers become legible (inferred; awaiting GA4 bounce metrics).",
+        "evidence": {
+          "status": "verified",
+          "refs": ["Lighthouse Mobile run #3 on /pricing"],
+          "observedFacts": [
+            "Hero background loads /assets/demo-loop.mp4 (3.4 MB) eagerly with no poster image.",
+            "Median mobile LCP measured at 4.8s; TTFB is healthy at 210ms."
+          ]
+        },
+        "recommendation": "Replace auto-playing hero video on mobile with a static WebP poster (< 90 KB) and lazy-load video only on desktop viewports with prefers-reduced-motion respected.",
+        "acceptanceCriteria": "Mobile LCP drops to <= 2.2s across 3 consecutive Lighthouse runs on throttled 4G."
+      },
+      {
+        "id": "issue-04",
+        "domain": "seo",
+        "severity": "P1",
+        "quadrant": "major-project",
+        "ownerRole": "content",
+        "title": "14 comparison & use-case landing pages share duplicate title and meta descriptions",
+        "businessImpact": "Search engines cannot differentiate intent across core high-intent keywords, suppressing organic CTR.",
+        "evidence": {
+          "status": "verified",
+          "refs": ["Crawl report: /compare/* (14 URLs)"],
+          "observedFacts": [
+            "All 14 URLs output identical <title>AcmeFlow — Modern Workflow Automation</title>.",
+            "Canonical tags correctly self-reference, confirming template metadata bug."
+          ]
+        },
+        "recommendation": "Bind dynamic page-level title, meta description, and SoftwareApplication JSON-LD from CMS frontmatter for all /compare/* and /use-cases/* routes.",
+        "acceptanceCriteria": "0 duplicate titles or meta descriptions across all 42 crawled URLs."
+      },
+      {
+        "id": "issue-05",
+        "domain": "conversion-ux",
+        "severity": "P2",
+        "quadrant": "fill-in",
+        "ownerRole": "content",
+        "title": "Enterprise pricing card lacks concrete security & SLA proof points",
+        "businessImpact": "Mid-market buyers hesitate to book a demo without knowing SOC 2 status or SSO availability.",
+        "evidence": {
+          "status": "verified",
+          "refs": ["https://acmeflow.io/pricing#enterprise"],
+          "observedFacts": [
+            "Enterprise card lists only 'Custom limits' and 'Dedicated support'.",
+            "SOC 2 Type II and SAML SSO are mentioned on /security but not surfaced on /pricing."
+          ]
+        },
+        "recommendation": "Surface verified SOC 2 Type II, SAML SSO, and 99.9% SLA badges directly inside the Enterprise pricing card with a link to /security.",
+        "acceptanceCriteria": "Enterprise card displays verified security capabilities with working link to /security."
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      const dataEl = document.getElementById("domain-data");
+      const data = JSON.parse(dataEl.textContent);
+
+      // State (UI-local only, never mutates Domain Data)
+      const uiState = {
+        severity: "ALL",
+        owner: "ALL",
+        checkedIds: new Set()
+      };
+
+      // Helper: safe DOM element creation (no innerHTML with untrusted data)
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.entries(attrs).forEach(([k, v]) => {
+            if (k === "className") node.className = v;
+            else node.setAttribute(k, v);
+          });
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      // Render KPI breakdown derived strictly from Domain Data
+      const counts = { P0: 0, P1: 0, P2: 0 };
+      data.issues.forEach((item) => { if (counts[item.severity] !== undefined) counts[item.severity]++; });
+      document.getElementById("kpiTotal").textContent = String(data.issues.length);
+      document.getElementById("kpiBreakdown").textContent =
+        `${counts.P0} P0 Blockers · ${counts.P1} P1 Major · ${counts.P2} P2 Optimization`;
+
+      // Render issues
+      const listEl = document.getElementById("issuesList");
+      const visibleCountEl = document.getElementById("visibleCount");
+      const checkedCountEl = document.getElementById("checkedCount");
+
+      function renderIssues() {
+        listEl.textContent = "";
+        const filtered = data.issues.filter((item) => {
+          const matchSev = uiState.severity === "ALL" || item.severity === uiState.severity;
+          const matchOwner = uiState.owner === "ALL" || item.ownerRole === uiState.owner;
+          return matchSev && matchOwner;
+        });
+
+        visibleCountEl.textContent = `Showing ${filtered.length} of ${data.issues.length} issues`;
+        checkedCountEl.textContent =
+          `Local checklist: ${uiState.checkedIds.size} / ${data.issues.length} checked (browser-only, not synced to issue tracker)`;
+
+        if (filtered.length === 0) {
+          listEl.appendChild(el("div", { className: "card" }, "No issues match the selected filters."));
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const isChecked = uiState.checkedIds.has(item.id);
+          const card = el("article", { className: "issue-card" + (isChecked ? " checked-local" : "") });
+
+          const top = el("div", { className: "issue-top" });
+          const titleWrap = el("div", { className: "issue-title-wrap" });
+
+          const cb = el("input", {
+            type: "checkbox",
+            className: "issue-check",
+            "aria-label": `Mark ${item.title} locally checked`
+          });
+          cb.checked = isChecked;
+          cb.addEventListener("change", () => {
+            if (cb.checked) uiState.checkedIds.add(item.id);
+            else uiState.checkedIds.delete(item.id);
+            renderIssues();
+          });
+
+          const title = el("h3", { className: "issue-title" }, item.title);
+          titleWrap.append(cb, title);
+
+          const tags = el("div", { className: "tags" });
+          tags.append(
+            el("span", { className: `tag tag-${item.severity}` }, item.severity),
+            el("span", { className: "tag tag-meta" }, item.domain),
+            el("span", { className: "tag tag-meta" }, `owner: ${item.ownerRole}`),
+            el("span", { className: "tag tag-meta" }, `evidence: ${item.evidence.status}`)
+          );
+
+          top.append(titleWrap, tags);
+
+          const impact = el("p", { className: "issue-impact" }, item.businessImpact);
+
+          const details = el("details", { className: "issue-details" });
+          if (item.severity === "P0") details.open = true;
+          details.appendChild(el("summary", null, "Evidence, Fix Plan & Acceptance Criteria"));
+
+          const grid = el("div", { className: "detail-grid" });
+
+          const evBlock = el("div", { className: "detail-block" });
+          evBlock.appendChild(el("h4", null, "Observed Facts"));
+          const ul = el("ul");
+          item.evidence.observedFacts.forEach((fact) => ul.appendChild(el("li", null, fact)));
+          evBlock.appendChild(ul);
+
+          const fixBlock = el("div", { className: "detail-block" });
+          fixBlock.appendChild(el("h4", null, "Recommendation"));
+          fixBlock.appendChild(el("div", null, item.recommendation));
+
+          const accBlock = el("div", { className: "detail-block" });
+          accBlock.appendChild(el("h4", null, "Acceptance Criteria"));
+          accBlock.appendChild(el("div", null, item.acceptanceCriteria));
+
+          grid.append(evBlock, fixBlock, accBlock);
+          details.appendChild(grid);
+
+          card.append(top, impact, details);
+          listEl.appendChild(card);
+        });
+      }
+
+      // Filter button handlers
+      document.querySelectorAll(".chip[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-filter");
+          const val = btn.getAttribute("data-value");
+          uiState[type] = val;
+          document.querySelectorAll(`.chip[data-filter="${type}"]`).forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderIssues();
+        });
+      });
+
+      // Deterministic Scenario Calculator
+      const visitorsInput = document.getElementById("visitorsInput");
+      const deltaInput = document.getElementById("deltaInput");
+      const aovInput = document.getElementById("aovInput");
+      const costInput = document.getElementById("costInput");
+
+      function updateCalc() {
+        const visitors = Number(visitorsInput.value);
+        const deltaPP = Number(deltaInput.value);
+        const aov = Number(aovInput.value);
+        const cost = Number(costInput.value);
+
+        const customers = Math.round(visitors * (deltaPP / 100));
+        const rev = customers * aov;
+        const net = rev - cost;
+        const paybackDays = rev > 0 ? Math.max(1, Math.round((cost / rev) * 30)) : null;
+
+        document.getElementById("visitorsVal").textContent = visitors.toLocaleString("en-US");
+        document.getElementById("deltaVal").textContent = `+${deltaPP.toFixed(1)} pp`;
+        document.getElementById("aovVal").textContent = `$${aov}`;
+        document.getElementById("costVal").textContent = `$${cost.toLocaleString("en-US")}`;
+
+        document.getElementById("outCustomers").textContent = `+${customers.toLocaleString("en-US")} / mo`;
+        document.getElementById("outRevenue").textContent = `$${rev.toLocaleString("en-US")} / mo`;
+        document.getElementById("outNet").textContent = `${net >= 0 ? "$" : "-$"}${Math.abs(net).toLocaleString("en-US")}`;
+        document.getElementById("outPayback").textContent = paybackDays ? `${paybackDays} days` : "N/A";
+      }
+
+      [visitorsInput, deltaInput, aovInput, costInput].forEach((input) => {
+        input.addEventListener("input", updateCalc);
+      });
+
+      // JSON inspector & Print
+      const jsonDrawer = document.getElementById("jsonDrawer");
+      jsonDrawer.textContent = JSON.stringify(data, null, 2);
+      const toggleJsonBtn = document.getElementById("toggleJsonBtn");
+      toggleJsonBtn.addEventListener("click", () => {
+        const open = jsonDrawer.classList.toggle("open");
+        toggleJsonBtn.setAttribute("aria-expanded", String(open));
+        toggleJsonBtn.textContent = open ? "Hide Domain JSON" : "Inspect Domain JSON";
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => {
+        document.querySelectorAll("details.issue-details").forEach((d) => { d.open = true; });
+        window.print();
+      });
+
+      renderIssues();
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>

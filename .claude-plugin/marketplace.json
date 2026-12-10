@@ -1,0 +1,21 @@
+{
+  "name": "ioe",
+  "owner": {
+    "name": "IOE Contributors"
+  },
+  "metadata": {
+    "description": "IOE (Intelligent Output Engineering) — Bring Information Design and Generative UI discipline to any AI agent.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "intelligent-output",
+      "description": "Brings Information Design and Generative UI discipline to any AI agent for clear answers, decision reports, interactive HTML deliverables, and honest verification handoffs.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/intelligent-output"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+# IOE (Intelligent Output Engineering)
+
+**把 ChatGPT 网页版的 Information Design（信息设计）与 Generative UI（生成式界面），带入 Claude Code、Cursor、Codex 和任意 AI Agent。**
+
+[English](README.md) | 简体中文
+
+---
+
+用过 ChatGPT 网页版的人大多有同感：它的输出读起来格外顺眼、好做决策，而大多数命令行 Agent、Coding Agent 和工作流返回的仍然是一大坨纯文本。
+
+这不只是模型能力的差异，背后核心是两项能力的协同：
+1. **Information Design（信息设计）**——先判断用户要做什么，再决定结论怎么前置、对比维度怎么组织，以及如何严格区分「实测事实、推断、假设与未知」。
+2. **Generative UI（生成式界面）**——按客户端能力选择最低复杂度却最省操作的呈现形式（对比表、Mermaid 图、确定性情景计算器或单文件交互式 HTML 报告），并在不支持交互时优雅降级为可读文本。
+
+**IOE** 将这两项能力封装成了一套遵循 [Agent Skills](https://agentskills.io) 规范的轻量技能包：核心 `SKILL.md` 仅 51 行，其余 5 份工程参考按任务按需加载，不浪费上下文预算。
+
+---
+
+## 效果对比
+
+| Demo | 展示内容 | 查看 |
+| --- | --- | --- |
+| **Information Design（前后对比）** | 同一条架构选型与 Bug 修复汇报 Prompt：默认大段纯文本 vs 开启 IOE 后的结论先行对比表与诚实 `ready_for_verification` 验收汇报。 | [查看对比案例 →](demos/information-design-compare.md) |
+| **Generative UI（交互式单页报告）** | 零外部依赖的单文件 HTML 决策报告：由内嵌 Domain JSON 渲染，支持严重度/负责人筛选、确定性 ROI 滑块测算、本地勾选清单、打印/PDF 样式以及 JSON 透视。 | [打开交互报告 HTML →](demos/generative-ui-report/index.html) |
+
+> 提示：在 GitHub 仓库开启 GitHub Pages（`main` 分支根目录）后，即可将 `demos/generative-ui-report/` 作为在线可交互 Demo 链接直接打开。
+
+---
+
+## 快速安装
+
+### 1. 通过 `skills.sh` 一行安装（推荐）
+
+支持 **Claude Code、Cursor、Codex、Antigravity、Pi** 等 70+ Agent 工具：
+
+```bash
+npx skills add oliverzhu823/IOE
+```
+
+### 2. Claude Code 插件安装
+
+```bash
+/plugin marketplace add oliverzhu823/IOE
+/plugin install intelligent-output@ioe
+```
+
+### 3. 手动复制
+
+将 `skills/intelligent-output/`（英文版，现代大模型对中英文对话均直接生效）或 `i18n/zh-CN/skills/intelligent-output/`（完整中文版）复制到你的 Agent 技能目录（如 `.agents/skills/intelligent-output/` 或 `~/.claude/skills/intelligent-output/`）。
+
+---
+
+## 工作原理
+
+```mermaid
+flowchart LR
+  U[用户任务 + 上下文] --> ID[Information Design<br/>锁结论、定证据、选表达]
+  ID --> G{客户端是否支持<br/>富交互?}
+  G -- 支持 --> UI[Generative UI<br/>Domain JSON -> 交互 HTML / 组件]
+  G -- 不支持 --> TXT[结构化文本<br/>对比表、Mermaid、带状态清单]
+  UI --> V[诚实验收<br/>区分实测 / 测算 / 未知]
+  TXT --> V
+```
+
+### 渐进披露结构（按需加载）
+
+默认只加载 51 行主文件，涉及更深的产品或工程任务时才按需读取对应参考文档：
+
+| 文件 | 适用场景 |
+| --- | --- |
+| [`i18n/zh-CN/skills/intelligent-output/SKILL.md`](i18n/zh-CN/skills/intelligent-output/SKILL.md) | 日常输出优化、方案对比、诚实任务汇报与验收（英文主版见 `skills/intelligent-output/SKILL.md`） |
+| [`references/website-audit.md`](i18n/zh-CN/skills/intelligent-output/references/website-audit.md) | 老板/客户决策报告、网站诊断三层架构、Domain JSON 与单页交互 HTML |
+| [`references/ui-engineering.md`](i18n/zh-CN/skills/intelligent-output/references/ui-engineering.md) | Generative UI 与 Schema-driven UI（数据与界面分离、校验、安全渲染与跨端降级） |
+| [`references/conversational-ux.md`](i18n/zh-CN/skills/intelligent-output/references/conversational-ux.md) | 多轮澄清、审批、取消、断点续跑与成果局部迭代 |
+| [`references/context-engineering.md`](i18n/zh-CN/skills/intelligent-output/references/context-engineering.md) | 跨轮次与多 Agent 上下文组装、检索、压缩与权限隔离 |
+| [`references/prompt-engineering.md`](i18n/zh-CN/skills/intelligent-output/references/prompt-engineering.md) | 任务合同、工具描述、版本管理与分层评测 |
+
+---
+
+## 60 秒上手试玩
+
+安装后，直接对你的 Agent 试试这 3 句话（可用 `/intelligent-output` 显式触发，或自动命中）：
+
+1. **方案决策对比**：
+   > 「我们 SaaS 目前 4 万月活、Supabase 账单 $380/月、2 名全栈，评估一下要不要迁移到 Fly.io 自建 Postgres。」
+2. **单文件交互式报告**：
+   > 「帮我把这份产品诊断数据做成一份单文件交互式 HTML 决策报告，支持按 P0/P1/P2 筛选，并带一个转化率提升的情景测算滑块。」
+3. **诚实任务验收汇报**：
+   > 「汇报一下刚才的 Bug 修复，区分已实测通过项和未跑的测试，并列出上线前还必须确认的事。」
+
+---
+
+## 仓库目录
+
+```text
+IOE/
+├── README.md                              # 英文主文档
+├── README.zh-CN.md                        # 中文文档
+├── LICENSE                                # MIT 协议
+├── .claude-plugin/marketplace.json        # Claude Code 插件清单
+├── skills/intelligent-output/             # 默认安装技能（英文主版）
+│   ├── SKILL.md
+│   └── references/
+├── i18n/zh-CN/skills/intelligent-output/  # 完整中文镜像版
+└── demos/
+    ├── information-design-compare.md      # Information Design 前后对比案例
+    └── generative-ui-report/index.html    # Generative UI 交互式单页报告 Demo
+```
+
+## 开源协议
+
+[MIT](LICENSE)
